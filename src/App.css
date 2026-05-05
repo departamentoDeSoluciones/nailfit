@@ -1,0 +1,214 @@
+/* --- IMPORTACIÓN DE TIPOGRAFÍAS --- */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* --- VARIABLES DE CONTROL (PALETA VINTAGE 50s-60s) --- */
+:root {
+  /* Espaciado y Bordes */
+  --spacing-unit: 1rem;
+  --radius-base: 6px; /* Ligeramente menos redondo para look clásico */
+  --container-max-width: 600px;
+
+  /* Fondos Suaves (Base Vintage) */
+  --bg-app: #F5E9E2; /* Crema suave */
+  --bg-surface: #EAD7CF; /* Beige rosado */
+  --bg-pastel: #CFE0E8; /* Azul pastel retro */
+  --bg-yellow: #F4E1B5; /* Amarillo vintage */
+
+  /* Colores Protagonistas (Uñas / CTA) */
+  --cta-main: #C1121F; /* Rojo clásico */
+  --cta-dark: #7A0C14; /* Rojo profundo */
+  --accent-pink: #D36A7B; /* Rosa vintage */
+  --accent-light: #F2A7B3; /* Rosa claro */
+
+  /* Neutros */
+  --text-main: #1C1C1C; /* Negro suave */
+  --text-muted: #8A8A8A; /* Gris vintage */
+  --border-color: #8A8A8A; 
+
+  /* Tipografías */
+  --font-serif: 'Playfair Display', serif;
+  --font-script: 'Great Vibes', cursive;
+}
+
+/* --- ESTRUCTURA BASE Y TEXTURA (GRAIN) --- */
+body {
+  margin: 0;
+  padding: var(--spacing-unit);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Textura de grano/papel envejecido global */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none; /* Crucial para no bloquear clicks */
+  z-index: 9999;
+  opacity: 0.35;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  mix-blend-mode: multiply;
+}
+
+.wireframe-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-color);
+  padding: calc(var(--spacing-unit) * 2);
+  border-radius: var(--radius-base);
+  box-shadow: 4px 4px 0px rgba(28, 28, 28, 0.1); /* Sombra dura estilo print antiguo */
+}
+
+/* --- TIPOGRAFÍA Y ESTILOS DE TEXTO --- */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  margin-top: 0;
+  color: var(--cta-dark); /* Títulos en rojo profundo */
+}
+
+/* Clase para acentos en cursiva dentro de titulares */
+.script-accent {
+  font-family: var(--font-script);
+  font-size: 1.3em;
+  font-weight: normal;
+  color: var(--cta-main);
+  letter-spacing: 1px;
+}
+
+p, li, input, select {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+/* --- ELEMENTOS DE UI --- */
+button {
+  padding: 0.8rem 1.8rem;
+  border-radius: var(--radius-base);
+  border: 1px solid var(--cta-dark);
+  background: var(--cta-main);
+  color: #F5E9E2; /* Texto en crema suave */
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 2px 2px 0px var(--cta-dark); /* Botón estilo retro */
+}
+
+button:hover {
+  background: var(--cta-dark);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--text-main);
+}
+
+input, select {
+  width: 100%;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-base);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--cta-main);
+  background: var(--bg-app);
+}
+
+/* --- LAYOUTS ESPECÍFICOS --- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: var(--spacing-unit);
+  border-bottom: 1px dashed var(--border-color); /* Separador punteado vintage */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-surface);
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-base);
+}
+
+/* Cámara Overlay (P2) - Manteniendo funcionalidad */
+.camera-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--text-main);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--bg-surface);
+}
+
+
+.camera-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--text-main);
+  border-radius: var(--radius-base);
+  overflow: hidden; /* ESTO EVITA EL DESPARRAME */
+  border: 4px solid var(--bg-surface);
+}
+
+.video-layer,
+.canvas-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-layer {
+  object-fit: cover; /* Evita que el video se estire deforme */
+}
+
+.canvas-layer {
+  pointer-events: none; /* Deja pasar los clicks al video si fuera necesario */
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+.coin-guide {
+  width: 70px;
+  height: 70px;
+  
+  border: 3px dashed var(--accent-light);
+  border-radius: 50%;
+  
+  transform: translate(-90px, -120px); 
+}
